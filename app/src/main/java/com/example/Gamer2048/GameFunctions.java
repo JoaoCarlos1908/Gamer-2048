@@ -42,21 +42,26 @@ public class GameFunctions {
         } while (i < 2); // 👈 agora cria 2 valores iniciais
     }
 
-    public void movimento(int direcao) {
+    public List<Movimento> movimento(int direcao) {
         guardaEstadoAnterior();
+        List<Movimento> movimentos = new ArrayList<>();
 
         for (int i = 0; i < 4; i++) {
             ArrayList<Integer> linha = new ArrayList<>();
 
-            // 1=Esquerda, 2=Direita, 3=Cima, 4=Baixo
+            // Extrai os valores não nulos da linha ou coluna
             if (direcao == 1) { // Esquerda
-                for (int x = 0; x < 4; x++) if (board[i][x] != 0) linha.add(board[i][x]);
+                for (int x = 0; x < 4; x++)
+                    if (board[i][x] != 0) linha.add(board[i][x]);
             } else if (direcao == 2) { // Direita
-                for (int x = 3; x >= 0; x--) if (board[i][x] != 0) linha.add(board[i][x]);
+                for (int x = 3; x >= 0; x--)
+                    if (board[i][x] != 0) linha.add(board[i][x]);
             } else if (direcao == 3) { // Cima
-                for (int y = 0; y < 4; y++) if (board[y][i] != 0) linha.add(board[y][i]);
+                for (int y = 0; y < 4; y++)
+                    if (board[y][i] != 0) linha.add(board[y][i]);
             } else if (direcao == 4) { // Baixo
-                for (int y = 3; y >= 0; y--) if (board[y][i] != 0) linha.add(board[y][i]);
+                for (int y = 3; y >= 0; y--)
+                    if (board[y][i] != 0) linha.add(board[y][i]);
             }
 
             // Mescla vizinhos iguais
@@ -70,40 +75,53 @@ public class GameFunctions {
 
             // Remove zeros
             ArrayList<Integer> finalLinha = new ArrayList<>();
-            for (Integer val : linha) if (val != 0) finalLinha.add(val);
+            for (Integer val : linha)
+                if (val != 0) finalLinha.add(val);
 
-            // Remonta linha no tabuleiro
+            // Remonta a linha no tabuleiro e registra movimentos
             if (direcao == 1) { // Esquerda
-                for (int x = 0; x < 4; x++)
-                    board[i][x] = (x < finalLinha.size()) ? finalLinha.get(x) : 0;
+                for (int x = 0; x < 4; x++) {
+                    int novoValor = (x < finalLinha.size()) ? finalLinha.get(x) : 0;
+                    if (board[i][x] != 0 && board[i][x] != novoValor) {
+                        movimentos.add(new Movimento(x, i, x, i, board[i][x]));
+                    }
+                    board[i][x] = novoValor;
+                }
             } else if (direcao == 2) { // Direita
                 int pos = 3;
                 for (int x = 0; x < 4; x++) {
-                    if (x < finalLinha.size()) {
-                        board[i][pos] = finalLinha.get(x);
-                    } else {
-                        board[i][pos] = 0;
+                    int novoValor = (x < finalLinha.size()) ? finalLinha.get(x) : 0;
+                    if (board[i][pos] != 0 && board[i][pos] != novoValor) {
+                        movimentos.add(new Movimento(pos, i, pos, i, board[i][pos]));
                     }
+                    board[i][pos] = novoValor;
                     pos--;
                 }
             } else if (direcao == 3) { // Cima
-                for (int y = 0; y < 4; y++)
-                    board[y][i] = (y < finalLinha.size()) ? finalLinha.get(y) : 0;
+                for (int y = 0; y < 4; y++) {
+                    int novoValor = (y < finalLinha.size()) ? finalLinha.get(y) : 0;
+                    if (board[y][i] != 0 && board[y][i] != novoValor) {
+                        movimentos.add(new Movimento(i, y, i, y, board[y][i]));
+                    }
+                    board[y][i] = novoValor;
+                }
             } else if (direcao == 4) { // Baixo
                 int pos = 3;
                 for (int y = 0; y < 4; y++) {
-                    if (y < finalLinha.size()) {
-                        board[pos][i] = finalLinha.get(y);
-                    } else {
-                        board[pos][i] = 0;
+                    int novoValor = (y < finalLinha.size()) ? finalLinha.get(y) : 0;
+                    if (board[pos][i] != 0 && board[pos][i] != novoValor) {
+                        movimentos.add(new Movimento(i, pos, i, pos, board[pos][i]));
                     }
+                    board[pos][i] = novoValor;
                     pos--;
                 }
             }
         }
 
         verificaAlteracao();
+        return movimentos;
     }
+
 
     public void verificaAlteracao() {
         if (!Arrays.deepEquals(this.antBoard, this.board)) {

@@ -27,8 +27,7 @@ public class Gamer2048 extends AppCompatActivity implements SwipeListener.OnSwip
     private TextView[][] valores = new TextView[4][4];
     private float cellSizeX, cellSizeY;
     private GridLayout container;
-
-
+    private TextView pontuacao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +36,7 @@ public class Gamer2048 extends AppCompatActivity implements SwipeListener.OnSwip
         setContentView(R.layout.activity_main);
 
         gestureDetector = new GestureDetector(this, new SwipeListener(this));
+        pontuacao = findViewById(R.id.text_pontuacao);
 
         game.iniciarJogo();
 
@@ -91,6 +91,7 @@ public class Gamer2048 extends AppCompatActivity implements SwipeListener.OnSwip
                 }
             }
         }
+        pontuacao.setText("Pontos:" + game.pontuacao());
     }
 
 

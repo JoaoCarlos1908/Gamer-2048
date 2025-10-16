@@ -13,6 +13,7 @@ public class GameFunctions {
     }
     private int[][] board;
     private int[][] antBoard;
+    private int pontuacao = 0;
 
     public void iniciarJogo() {
         int i = 0;
@@ -69,6 +70,7 @@ public class GameFunctions {
                 if (linha.get(c).equals(linha.get(c + 1))) {
                     linha.set(c, linha.get(c) * 2);
                     linha.set(c + 1, 0);
+                    pontuacao += linha.get(c);
                     c++;
                 }
             }
@@ -200,5 +202,9 @@ public class GameFunctions {
             }
         }
 
+    }
+
+    public int pontuacao(){
+        return pontuacao;
     }
 }
